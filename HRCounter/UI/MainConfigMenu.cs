@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Attributes;
@@ -179,14 +180,14 @@ internal class MainConfigMenu : BaseConfigViewController
     [UsedImplicitly]
     private void OpenIconsFolder()
     {
-        var psi = new System.Diagnostics.ProcessStartInfo
+        var psi = new ProcessStartInfo
         {
             FileName = _iconManager.IconDirPath,
             UseShellExecute = true,
             Verb = "open"
         };
 
-        System.Diagnostics.Process.Start(psi);
+        Process.Start(psi);
     }
 
     #endregion
@@ -284,8 +285,7 @@ internal class MainConfigMenu : BaseConfigViewController
         if (!counter.HasValue)
         {
             _logger.Warn("Failed to setup preview counter");
-            var text = BeatSaberUI.CreateText(transform as RectTransform, Localization.Get("HRCOUNTER_CONFIG_MENU_PREVIEW_LOAD_FAILED"),
-                new Vector2(0.5f, 0.5f));
+            var text = BeatSaberUI.CreateCurvedUIText(transform as RectTransform, Localization.Get("HRCOUNTER_CONFIG_MENU_PREVIEW_LOAD_FAILED"));
             text.color = Color.red;
             PreviewCounter = text.transform;
             return;
