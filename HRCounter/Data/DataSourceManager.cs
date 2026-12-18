@@ -171,14 +171,6 @@ public sealed class DataSourceManager : IDisposable
             "YUR App"
         );
 
-        RegisterDataSource<YURMod>(YUR_MOD_KEY,
-            () => PluginManager.GetPluginFromId(DataSourceUtils.YUR_MOD_ID) == null
-                ? Localization.Get("HRCOUNTER_YUR_MOD_SOURCE_DESCRIPTOR_NOT_INSTALLED")
-                : Localization.Get("HRCOUNTER_YUR_MOD_SOURCE_DESCRIPTOR_DETECTED"),
-            () => PluginManager.GetPluginFromId(DataSourceUtils.YUR_MOD_ID) != null,
-            "YUR Mod"
-        );
-
         RegisterDataSource(new SimpleSourceDescriptor<PulsoidWidget>(PULSOID_WIDEGT_KEY, "HRCOUNTER_PULSOID_WIDGET_SOURCE_DESCRIPTOR_LABEL",
             () => _config.PulsoidWidgetID, _config, nameof(_config.PulsoidWidgetID)));
 
