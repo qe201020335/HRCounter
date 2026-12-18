@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Net.WebSockets;
 using System.Threading;
 using System.Threading.Tasks;
@@ -28,9 +28,6 @@ internal class HypeRate2 : WebSocketSource
     [Inject]
     private readonly Logger _logger = null!;
 
-    [Inject]
-    private readonly IPlatformUserModel _platformUserModel = null!;
-
     protected override string Url => URL;
 
     private string _platform = "";
@@ -50,27 +47,11 @@ internal class HypeRate2 : WebSocketSource
         return true;
     }
 
-    protected override async Task<bool> PrepareBeforeConnect(CancellationToken token)
+    protected override Task<bool> PrepareBeforeConnect(CancellationToken token)
     {
-        var userInfo = await _platformUserModel.GetUserInfo(token);
-        var authToken = await _platformUserModel.GetUserAuthToken();
-        _userId = userInfo.platformUserId;
-        switch (userInfo.platform)
-        {
-            case UserInfo.Platform.Steam:
-                _platform = "steam";
-                _ticket = authToken.token?.Replace("-", "") ?? "";
-                break;
-            case UserInfo.Platform.Oculus:
-                _platform = "oculus";
-                _ticket = authToken.token ?? "";
-                break;
-            default:
-                _logger.Notice($"Unsupported platform: {userInfo.platform}");
-                return false;
-        }
-
-        return true;
+        // IPlatformUserModel was removed in Beat Saber 1.44.1, so the platform auth token is unavailable
+        _logger.Warn("HypeRate is not available in this game version: IPlatformUserModel is missing");
+        return Task.FromResult(false);
     }
 
     protected override void ConfigureWebSocket(ClientWebSocketOptions options)
