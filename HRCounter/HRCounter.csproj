@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
     <Import Project="$(MsBuildProjectFullPath).user" Condition="Exists('$(MsBuildProjectFullPath).user')"/>
     <PropertyGroup>
@@ -111,10 +111,6 @@
         <Reference Include="UnityEngine.VRModule">
             <Private>False</Private>
         </Reference>
-        <Reference Include="YUR.Fit.Unity">
-            <Private>False</Private>
-            <HintPath>$(BeatSaberDir)\Libs\YUR.Fit.Unity.dll</HintPath>
-        </Reference>
         <Reference Include="Zenject">
             <Private>False</Private>
         </Reference>
@@ -124,6 +120,7 @@
     </ItemGroup>
 
     <ItemGroup Condition=" '$(Configuration)' != 'Debug' ">
+        <Compile Remove="Data\DataSources\YURMod.cs"/>
         <Compile Remove="Data\DataSources\DebugSource\**\*"/>
         <Compile Remove="Data\SourceDescriptors\DebugDescriptor\**\*"/>
     </ItemGroup>
